@@ -1,0 +1,50 @@
+{
+  "name": "dsh-skillhub",
+  "version": "0.3.0",
+  "description": "DeepSeek Harness 技能市场：左侧栏浏览 SkillHub 上 24 万条技能，卡片带图标与下载量，点开看 SKILL.md 详情并可「去试试」，一键装到本机或卸载。",
+  "type": "module",
+  "main": "index.js",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "skill",
+    "skillhub",
+    "marketplace"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0",
+    "dsh": ">=0.2.0 <0.3.0-0 || >=0.2.3-alpha.0 <0.3.0-0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
