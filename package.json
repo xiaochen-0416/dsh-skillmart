@@ -1,6 +1,6 @@
 {
-  "name": "dsh-skillhub",
-  "version": "0.3.0",
+  "name": "dsh-skillmart",
+  "version": "0.3.1",
   "description": "DeepSeek Harness 技能市场：左侧栏浏览 SkillHub 上 24 万条技能，卡片带图标与下载量，点开看 SKILL.md 详情并可「去试试」，一键装到本机或卸载。",
   "type": "module",
   "main": "index.js",

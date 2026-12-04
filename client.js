@@ -222,6 +222,12 @@ window.__ModuleLoader__.load({
       const isInstalled = installed[skill.slug] === true
       const isUninstalling = uninstalling === skill.slug
       const isPending = pendingSlug === skill.slug
+      const rawAuthor = typeof skill.author === 'string' ? skill.author : ''
+      const localAuthor = t('meta.localAuthor')
+      const sourceTag =
+        rawAuthor === '' || rawAuthor === localAuthor
+          ? ''
+          : rawAuthor.replace(/^user_/, '').replace(/^org-/, '').slice(0, 8)
       const action = isInstalled
         ? h(
             'button',
@@ -274,7 +280,12 @@ window.__ModuleLoader__.load({
           h(
             'div',
             { className: 'sm-card-titles' },
-            h('div', { className: 'sm-card-name', title: skill.name }, skill.name),
+            h(
+              'div',
+              { className: 'sm-card-name', title: skill.name },
+              skill.name,
+              sourceTag === '' ? null : h('span', { className: 'sm-card-source' }, ' · ' + sourceTag),
+            ),
             h('div', { className: 'sm-card-author' }, t('meta.author', { name: skill.author })),
           ),
         ),
@@ -727,10 +738,18 @@ window.__ModuleLoader__.load({
       } else if (skills.length === 0) {
         body = h('div', { className: 'sm-state' }, t('state.empty'))
       } else {
+        const uniqueSkills = []
+        const seenSkillSlugs = new Set()
+        for (const item of skills) {
+          if (item === null || typeof item !== 'object' || typeof item.slug !== 'string') continue
+          if (seenSkillSlugs.has(item.slug)) continue
+          seenSkillSlugs.add(item.slug)
+          uniqueSkills.push(item)
+        }
         body = h(
           'div',
           { className: 'sm-grid' },
-          skills.map((skill) => h(SkillCard, { key: skill.slug, skill, installed, busy, onInstall: install, onUninstall: uninstall, uninstalling, pendingSlug, onOpen: openDetail, t })),
+          uniqueSkills.map((skill) => h(SkillCard, { key: skill.slug, skill, installed, busy, onInstall: install, onUninstall: uninstall, uninstalling, pendingSlug, onOpen: openDetail, t })),
         )
       }
 
@@ -856,6 +875,7 @@ window.__ModuleLoader__.load({
 .sm-avatar-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:var(--dsw-alias-bg-module-platform)}
 .sm-card-titles{display:flex;flex-direction:column;min-width:0;gap:1px}
 .sm-card-name{font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-card-source{margin-left:2px;font-size:11px;font-weight:400;color:var(--dsw-alias-label-caption)}
 .sm-card-author{font-size:11px;line-height:16px;color:var(--dsw-alias-label-caption);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sm-card-desc{margin:0;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
 .sm-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
